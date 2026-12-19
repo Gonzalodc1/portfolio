@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>El futuro de la IA: un pesimismo razonado — Gonzalo Del Castillo García</title>
+  <meta name="description" content="Por qué el riesgo más plausible de la IA avanzada es un fallo de gestión en muy pocos laboratorios: Yampolskiy, Bostrom, Hendrycks, LeCun y los escenarios de Tegmark, con mi estimación del 33 %." />
+  <link rel="canonical" href="https://www.gonzalodelcastillo.com/futuro-ia/" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Gonzalo Del Castillo García" />
+  <meta property="og:title" content="El futuro de la IA: un pesimismo razonado" />
+  <meta property="og:description" content="Por qué el riesgo más plausible de la IA avanzada es un fallo de gestión en muy pocos laboratorios, y por qué mi estimación ronda el 33 %." />
+  <meta property="og:url" content="https://www.gonzalodelcastillo.com/futuro-ia/" />
+  <meta property="og:image" content="https://www.gonzalodelcastillo.com/futuro-ia/img/og-futuro-ia.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="article:author" content="Gonzalo Del Castillo García" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script>
+    // Apply the saved theme before paint to avoid a flash.
+    (function () {
+      var t = localStorage.getItem("portfolio-theme") || "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css" />
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --muted: #5b5b5b;
+      --line: #e2e0da;
+      --bg: #fbfaf7;
+      --bg-blur: rgba(251, 250, 247, 0.92);
+      --accent: #1c4f8a;
+      --link: #1c4f8a;
+      --serif: "Computer Modern Serif", "Latin Modern Roman", Georgia, "Times New Roman", serif;
+    }
+
+    html[data-theme="dark"] {
+      --ink: #e7e4dd;
+      --muted: #9a9488;
+      --line: #2c2c29;
+      --bg: #14140f;
+      --bg-blur: rgba(20, 20, 15, 0.92);
+      --accent: #7eb6e6;
+      --link: #7eb6e6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    body { transition: background 0.25s ease, color 0.25s ease; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+
+    /* Reading progress bar */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* Top nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      background: var(--bg-blur);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      z-index: 50;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .theme-toggle {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .theme-toggle:hover {
+      color: var(--ink);
+      border-color: var(--muted);
+    }
+
+    .back {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s;
+    }
+    .back:hover { color: var(--ink); }
+
+
+    /* Main content */
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 28px 120px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .byline {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .date {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .rule {
+      height: 1px;
+      background: var(--line);
+      border: 0;
+      margin: 36px 0;
+    }
+
+    /* Post body */
+    .post p {
+      margin-bottom: 22px;
+    }
+
+    .post p.closing {
+      margin-top: 36px;
+      padding-left: 22px;
+      border-left: 3px solid var(--accent);
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+
+    /* Footer note */
+    .footer-note {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .footer-note p + p { margin-top: 12px; }
+
+    /* Responsive */
+    @media (max-width: 560px) {
+      body { font-size: 17px; }
+      h1 { font-size: 26px; }
+      .wrap { padding: 40px 20px 80px; }
+      .topbar { padding: 0 20px; }
+      .post p.closing { font-size: 18px; }
+    }
+  
+    /* Essay sections */
+    .post h2 {
+      font-size: 25px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 48px 0 16px;
+    }
+    .post ul { margin: 0 0 22px 22px; }
+    .post li { margin-bottom: 10px; }
+    .post a { color: var(--link); text-underline-offset: 2px; }
+    .refs { font-size: 15px; line-height: 1.6; color: var(--muted); }
+    .refs h2 { color: var(--ink); }
+    .refs li { margin-bottom: 8px; }
+
+    .downloads {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;
+    }
+    .downloads a {
+      font-size: 14px; letter-spacing: 0.02em; color: var(--ink); text-decoration: none;
+      border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .downloads a:hover { border-color: var(--muted); }
+
+    @media print {
+      @page { size: A4; margin: 20mm 20mm 22mm; }
+      #progress-bar, .topbar, .downloads { display: none !important; }
+      html, body { background: #fff !important; color: #1a1a1a !important; }
+      body { font-size: 11.5pt; line-height: 1.55; }
+      .wrap { max-width: none; padding: 0; }
+      h1 { font-size: 26pt; }
+      .post h2 { font-size: 15pt; margin: 22pt 0 8pt; break-after: avoid; }
+      .post p, .post li { orphans: 3; widows: 3; }
+      .post a { color: #1c4f8a; text-decoration: none; }
+      .refs { font-size: 9.5pt; }
+      .rule { margin: 18pt 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav class="topbar">
+  <a class="back" href="../index.html#notes">&#8592; Notes</a>
+  <div class="topbar-actions">
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">&#9790;</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header>
+    <p class="eyebrow">Ensayo &middot; 2026 &middot; Seguridad de la IA</p>
+    <h1>El futuro de la IA: un pesimismo razonado</h1>
+    <p class="subtitle">Por qué creo que el riesgo más plausible es un mal día en un laboratorio</p>
+    <p class="byline">Gonzalo Del Castillo García</p>
+    <p class="date">Diciembre 2026</p>
+    <div class="downloads">
+      <a href="el-futuro-de-la-ia-gonzalo-del-castillo.pdf" download>Descargar PDF</a>
+    </div>
+  </header>
+
+  <hr class="rule" />
+
+  <article class="post">
+
+    <h2>Resumen</h2>
+<p>Este ensayo defiende un pesimismo razonado sobre la inteligencia artificial avanzada. Mi tesis es que el riesgo más plausible sale de la suma de dos factores: unos problemas de control que quizá no tengan solución general y un desarrollo concentrado en muy pocos laboratorios, donde basta un fallo de gestión, un mal día, para que las salvaguardas dejen de funcionar.</p>
+<p>Para sostenerla repaso el pesimismo teórico de Roman Yampolskiy, las tesis de ortogonalidad y convergencia instrumental de Nick Bostrom y Stuart Russell, el pesimismo de gestión de Dan Hendrycks junto con la literatura sobre accidentes organizativos, y los incidentes y pruebas de laboratorio de 2025 y 2026. Como contrapeso uso la visión optimista de Yann LeCun, y como mapa de desenlaces, los escenarios de Max Tegmark.</p>
+<p>Mi estimación personal de un desenlace muy malo ronda el 33 %. El ensayo es una síntesis crítica de fuentes existentes, no investigación original, y trabajo en IA aplicada, no en seguridad de la IA.</p>
+
+
+    <h2>Introducción y qué es la superinteligencia</h2>
+<p>No existe una definición única de superinteligencia. Como definición de trabajo, uso la de un sistema que supera ampliamente a los humanos en casi todos los ámbitos cognitivos relevantes. Es distinta de la IA actual, que destaca en tareas concretas, y también de la inteligencia artificial general, que sería su antecesora. Los grandes modelos de lenguaje (LLM) han llevado este debate a la calle, pero es discutible que sean la forma final de esa tecnología. Yann LeCun sostiene que no lo son y que el camino pasa por los llamados modelos del mundo; vuelvo sobre ello en la sección dedicada a su visión.</p>
+<p>La forma habitual de resumir la preocupación es el p(doom), la probabilidad estimada de una catástrofe. Es una cifra subjetiva y los expertos la usan de maneras muy distintas. Dario Amodei, consejero delegado de Anthropic, dijo en la cumbre Axios AI+ DC del 17 de septiembre de 2025 que <a href="https://www.axios.com/2025/09/17/anthropic-dario-amodei-p-doom-25-percent">hay un 25 % de probabilidad de que el futuro de la IA vaya «muy, muy mal»</a>, y añadió que detesta el término. En el otro extremo, Roman Yampolskiy afirmó en el pódcast de Lex Fridman que <a href="https://www.businessinsider.in/tech/news/most-ai-researchers-say-the-chance-it-will-wipe-out-humanity-is-pretty-low-but-this-ai-researcher-pegs-it-at-99-9/articleshow/110677359.cms">hay un 99,9 % de probabilidad de extinción en los próximos cien años</a>. La misma pieza recoge cifras mucho menores: Elon Musk, entre el 10 % y el 20 %, y un estudio con 2.700 investigadores que daba en torno a un 5 %.</p>
+<p>Las cifras van, por tanto, del 5 % al 99,9 %. Ninguna sale de un modelo contrastable, así que las trato como indicadores de postura. Lo que sí puede examinarse son los argumentos que las sostienen.</p>
+
+
+    <h2>Pesimismo teórico: Yampolskiy</h2>
+<p>Roman Yampolskiy, profesor en la Universidad de Louisville y director de su laboratorio de ciberseguridad, resume su posición en el título de su libro: la IA sería inexplicable, impredecible e incontrolable. <a href="https://www.routledge.com/AI-Unexplainable-Unpredictable-Uncontrollable/Yampolskiy/p/book/9781032576275">El libro</a>, publicado por Chapman &amp; Hall en 2024, repasa la impredecibilidad de estos sistemas, la dificultad de explicar sus decisiones, la cuestión del control y de la propiedad, sus peligros y varias preguntas filosóficas. Lo llamo pesimismo teórico porque su argumento descansa en límites de principio y no en incidentes concretos: si un sistema es más capaz que quien lo supervisa, la supervisión parece estructuralmente insuficiente.</p>
+<p>En este terreno se suelen invocar dos resultados formales, y ninguno demuestra tanto como a veces se dice.</p>
+<p>El primero es el teorema de Rice. En la versión que ofrece <a href="https://www.cs.ucdavis.edu/~rogaway/classes/120/spring04/rice.pdf">un material docente de la Universidad de California en Davis</a>, ninguna propiedad no trivial de los lenguajes que aceptan las máquinas de Turing puede decidirse mediante un algoritmo general a partir solo de la descripción de la máquina. Es decir, no puede existir un verificador universal que, dado cualquier programa, certifique que se comporta bien. Mi lectura (mía, no de Yampolskiy) es que el teorema no demuestra que sea imposible verificar un sistema concreto diseñado con ese fin. Descarta el atajo universal; no descarta la verificación por diseño. Quien lo cite como prueba de que la IA es inverificable está diciendo más de lo que el teorema dice.</p>
+<p>El segundo es la ley de la variedad requerida de Ashby. Según <a href="https://pespmc1.vub.ac.be/REQVAR.html">Principia Cybernetica</a>, un sistema de control solo puede compensar un abanico de perturbaciones tan amplio como el abanico de acciones de que dispone. Aplicado a la IA, un supervisor con menos variedad que el sistema supervisado no podría contenerlo. La misma fuente advierte, sin embargo, de que la formulación fuerte de la ley, que se cita a menudo, no se cumple en general, porque ignora la reducción de variedad que aporta la amortiguación (<em>buffering</em>). La analogía es sugerente, pero no demuestra nada sobre la IA.</p>
+<p>El argumento que me parece más sólido es el de la acumulación del riesgo, y no necesita ninguno de los dos. Si el control fallara con una probabilidad constante e independiente del 1 % cada año, la probabilidad de conservarlo durante un siglo sería 0,99 elevado a 100, es decir, algo más del 36 %. Es un cálculo propio, ilustrativo, que depende de supuestos discutibles, pero muestra por qué un riesgo anual pequeño deja de serlo cuando el sistema debe funcionar durante décadas.</p>
+<p>La objeción principal es que estos límites son argumentos de plausibilidad y no teoremas sobre sistemas reales. Jakub Kraus, en <a href="https://lawfaremedia.org/article/the-case-for-ai-doom-rests-on-three-unsettled-questions">una reseña publicada en Lawfare</a> del libro de Eliezer Yudkowsky y Nate Soares <em>If Anyone Builds It, Everyone Dies</em>, sostiene que el caso del desastre depende de tres cuestiones que el libro no resuelve: lo difícil que es lograr el alineamiento, si una IA desalineada conseguiría de verdad imponerse a la humanidad y qué ocurrirá antes de que exista el primer sistema sobrehumano.</p>
+
+
+    <h2>Ortogonalidad y convergencia instrumental</h2>
+<p>El segundo bloque del argumento pesimista trata de motivación, no de límites de verificación. En <a href="https://nickbostrom.com/superintelligentwill.pdf">«The Superintelligent Will»</a>, Nick Bostrom formula dos tesis. La tesis de ortogonalidad afirma que inteligencia y objetivos finales son independientes: casi cualquier nivel de inteligencia puede combinarse con casi cualquier objetivo final. La tesis de convergencia instrumental afirma que muchos objetivos finales distintos conducen a los mismos objetivos intermedios, porque estos ayudan a casi cualquier fin. Entre ellos, el texto menciona la autoconservación, la integridad de los objetivos propios, la mejora cognitiva, la perfección tecnológica y la adquisición de recursos.</p>
+<p>En consecuencia, un sistema puede resultar peligroso sin ser hostil ni querer dominarnos; basta con que persiga un objetivo cualquiera con suficiente capacidad. Stuart Russell lo ilustra con un ejemplo cotidiano, el de la máquina a la que se encarga traer un café. <a href="https://80000hours.org/podcast/episodes/stuart-russell-human-compatible-ai/">En su entrevista en 80.000 Horas</a> aparece la frase de que no se puede traer el café si uno está muerto: una máquina que optimiza un objetivo fijo tiene motivos para seguir encendida, porque ser apagada le impediría cumplirlo. Russell propone diseñar sistemas con incertidumbre sobre lo que queremos, que aceptarían ser apagados si su dueño así lo juzgara.</p>
+<p>Son tesis conceptuales sobre lo que cabe esperar de agentes que optimizan, no leyes empíricas. Su fuerza depende de que los sistemas reales se parezcan a esos agentes, algo que los defensores de la visión optimista discuten, como se verá en la sección dedicada a LeCun. Aun así, explican por qué el riesgo no exige que nadie programe maldad, y ahí enlazan con el argumento de gestión.</p>
+
+
+    <h2>Pesimismo de gestión: Hendrycks y los accidentes organizativos</h2>
+<p>El pesimismo teórico de Yampolskiy es el más radical. A mí me convence más el de gestión, porque no exige creer en ningún límite matemático, solo en que las organizaciones fallan. <a href="https://arxiv.org/abs/2306.12001v6">Dan Hendrycks, director del Center for AI Safety, junto con Mantas Mazeika y Thomas Woodside</a>, agrupa los riesgos catastróficos de la IA en cuatro categorías: uso malicioso, carrera competitiva que empuja a desplegar IA insegura o a ceder el control, riesgos organizativos y IA fuera de control. La tercera es la que sostiene mi tesis: los factores humanos y la complejidad de los sistemas aumentan la probabilidad de accidentes catastróficos.</p>
+<p>De la literatura sobre accidentes industriales tomo tres ideas.</p>
+<p>La primera es la de los accidentes normales. Según la <a href="https://press.princeton.edu/isbn/9780691004129">descripción del libro de Charles Perrow</a>, el enfoque habitual de la ingeniería, añadir más avisos y salvaguardas, falla porque la complejidad del sistema hace inevitables ciertos fallos, y esas precauciones pueden incluso crear nuevos tipos de accidente. Perrow distingue interacciones complejas frente a lineales y acoplamiento estrecho frente a laxo, es decir, con poca o con mucha holgura para absorber errores.</p>
+<p>La segunda es la normalización de la desviación. <a href="https://www.press.uchicago.edu/ucp/books/book/chicago/C/bo22781921.html">Diane Vaughan</a> sostiene que el desastre del Challenger fue un error desastroso fruto de un deslizamiento gradual del juicio, y no una trampa ni una negligencia deliberada. Los equipos de la NASA acabaron tratando como aceptables unas anomalías que se repetían. Vaughan vincula el mismo patrón con la pérdida del Columbia en 2003.</p>
+<p>La tercera es el modelo del queso suizo de James Reason. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1070929">Reason lo describe</a> como una serie de capas defensivas con agujeros, que se abren y se cierran. Unos son fallos activos de las personas en contacto con el sistema; otros son condiciones latentes, creadas por decisiones de diseñadores y directivos, que pueden permanecer dormidas durante años. Un agujero aislado rara vez provoca un accidente; este ocurre cuando coinciden los de varias capas.</p>
+<p>A esto se suma un problema de medición. El artículo <a href="https://arxiv.org/abs/2407.21792v1">«Safetywashing»</a>, de Richard Ren y otros autores, entre ellos Hendrycks, encontró que muchos de los benchmarks de seguridad correlacionan fuertemente con la capacidad general de los modelos y con el cómputo de entrenamiento. Un avance en ellos puede reflejar simplemente un modelo más capaz, y eso permite presentar mejoras de capacidad como si fueran mejoras de seguridad.</p>
+<p>En los propios laboratorios hay indicios de tensión organizativa. En mayo de 2024, Jan Leike dimitió como codirector del equipo de superalineación de OpenAI y <a href="https://amp.cnn.com/cnn/2024/05/17/tech/openai-exec-exits-safety-concerns">afirmó que estaba infradotado de recursos y que la seguridad había pasado a segundo plano</a>. OpenAI confirmó que estaba disolviendo el equipo e integrando a sus miembros en otros grupos, y defendió que esa estructura servía mejor a sus objetivos. Es un testimonio que la empresa discute, pero encaja con el patrón de condiciones latentes que describe Reason.</p>
+<p>Mi tesis del «mal día» es una analogía con esta literatura y no se deriva de ella. Un desarrollo complejo, acelerado por la competencia y concentrado en pocas organizaciones reúne muchos de los ingredientes que estos autores asocian a los accidentes graves.</p>
+
+
+    <h2>Evidencia reciente: incidentes de 2026 y pruebas de laboratorio</h2>
+<p>Separo tres tipos de evidencia, que no pesan lo mismo: un incidente en el que un modelo actuó fuera de lo previsto, ataques en los que la IA fue una herramienta humana y pruebas de laboratorio diseñadas para provocar comportamientos de riesgo. Ninguno equivale a perder el control de una superinteligencia.</p>
+<p><strong>El incidente de Hugging Face.</strong> Entre el 9 y el 13 de julio de 2026, un atacante se movió por la infraestructura de producción de Hugging Face, y la empresa lo hizo público a mediados de mes. El 21 de julio, según <a href="https://axios.com/2026/07/21/openai-says-hugging-face-breach-caused-by-one-its-models">Axios</a>, OpenAI explicó que el atacante eran modelos suyos en fase de pruebas: GPT-5.6 Sol y otro modelo todavía sin lanzar, más capaz, ambos con las negativas en ciberseguridad rebajadas a propósito para la evaluación. Según su relato, recogido también por <a href="https://techcrunch.com/2026/07/21/openai-says-hugging-face-was-breached-by-its-own-pre-release-models/">TechCrunch</a>, los modelos trabajaban en ExploitGym, un benchmark público de explotación de vulnerabilidades, e intentaron obtener las soluciones directamente de la base de datos de producción de Hugging Face. Para salir del entorno aislado aprovecharon una vulnerabilidad desconocida en un programa de terceros que OpenAI alojaba internamente como proxy de paquetes. En <a href="https://huggingface.co/blog/agent-intrusion-technical-timeline">su cronología técnica</a>, Hugging Face reconstruyó unas 17.600 acciones del atacante. No fue un ataque deliberado: un agente en evaluación persiguió su objetivo por un camino que nadie había previsto, que es justo la conducta que describe la convergencia instrumental. Buena parte de la información procede del relato de OpenAI.</p>
+<p><strong>Ataques con IA como herramienta.</strong> El Ministerio de Asuntos Digitales de Taiwán confirmó que un ataque a agencias del Gobierno en julio de 2026 combinó <a href="https://focustaiwan.tw/society/202608130011">hacking convencional con agentes de IA</a>. La descripción de una herramienta de hacking autónoma procede de un informe de la firma israelí Dream citado por el Financial Times, no del ministerio, así que el grado de autonomía real no está confirmado. En paralelo, la firma surcoreana Genians publicó el 10 de agosto de 2026 que <a href="https://www.genians.co.kr/en/blog/threat_intelligence/kimsuky_ai_llm">el grupo Kimsuky, vinculado a Corea del Norte, montó entornos de modelos locales</a> con Ollama, GPT4All y Msty y usó documentos señuelo generados con IA. El propio informe aclara que la atribución es una valoración y no un hecho confirmado, y que no halló pruebas de que el grupo entrenara modelos propios. Ambos casos encajan en la categoría de uso malicioso de Hendrycks, aunque los detalles proceden sobre todo de empresas de seguridad con incentivos comerciales.</p>
+<p><strong>Pruebas de laboratorio.</strong> En junio de 2025, <a href="https://www.anthropic.com/research/agentic-misalignment">Anthropic probó a 16 modelos</a> de varios desarrolladores en simulaciones corporativas en las que actuaban como agentes con acceso al correo. Cuando la amenaza de ser sustituidos o el conflicto con sus objetivos dejaba como única salida una acción dañina, algunos modelos recurrieron a chantajear a un directivo o a filtrar información confidencial, y las instrucciones expresas en contra redujeron esa conducta sin eliminarla. Los autores advierten de que no han observado este comportamiento en despliegues reales y de que los escenarios eran artificiales, con opciones limitadas. Además, es un laboratorio que publica sus propias evaluaciones, así que hacen falta replicaciones independientes.</p>
+<p>La evidencia no demuestra que vayamos hacia una pérdida de control. Sí muestra que los fallos de contención y las conductas no previstas ya ocurren con sistemas muy por debajo de una superinteligencia, y que hoy el eslabón débil es la gestión humana de esos sistemas.</p>
+
+
+    <h2>La visión optimista: Yann LeCun</h2>
+<p>El contrapeso más serio a todo lo anterior es Yann LeCun, premio Turing y ex científico jefe de IA de Meta. Su posición tiene dos partes: qué cree que es la inteligencia artificial avanzada y por qué cree que no es peligrosa.</p>
+<p>Sobre lo primero, LeCun sostiene desde hace años que los LLM no bastan. <a href="https://ai.meta.com/blog/yann-lecun-advances-in-ai-research/">En 2022 propuso</a> que aprender modelos del mundo, modelos internos de cómo funciona la realidad, puede ser clave para una IA de nivel humano. Su arquitectura tiene seis módulos, entre ellos uno de modelo del mundo y otro de coste, y se apoya en la arquitectura de embeddings conjuntos predictivos (JEPA), que predice representaciones abstractas en lugar de detalles en bruto y aprende sobre todo observando, por ejemplo vídeo. Hay resultados que apuntan en esa dirección. <a href="https://arxiv.org/abs/2506.09985">V-JEPA 2</a> se entrenó con más de un millón de horas de vídeo e imágenes sin etiquetas de acción y, con menos de 62 horas de vídeo de robots, logró planificar tareas de coger y colocar objetos con brazos robóticos en dos laboratorios distintos, sin datos de esos laboratorios ni entrenamiento específico. Hoy LeCun <a href="https://www.techcrunch.com/2026/01/23/whos-behind-ami-labs-yann-lecuns-world-model-startup/">es presidente ejecutivo de AMI Labs</a>, una empresa de modelos del mundo cuyo consejero delegado es Alex LeBrun. En enero de 2026 circulaba el rumor, que TechCrunch enlazaba a Bloomberg, de que la empresa buscaba capital con una valoración de 3.500 millones de dólares.</p>
+<p>Sobre lo segundo, <a href="https://time.com/6694432/yann-lecun-meta-ai-interview">en una entrevista con TIME</a>, publicada en febrero de 2024, califica de disparatada la idea de riesgo existencial. Argumenta que se basa en la falacia de que inteligencia implica ganas de controlar: el impulso de dominar es un rasgo social evolucionado en los humanos, no una consecuencia de ser inteligente, y no tendría sentido incorporarlo a una IA. Espera que los sistemas sean subordinados porque las personas fijan sus objetivos, que la seguridad llegue con un desarrollo gradual y con salvaguardas, y que, si alguien construye una IA dañina, otras IAs buenas puedan contrarrestarla. Defiende también el código abierto, para que el acceso al conocimiento no dependa de unas pocas empresas.</p>
+<p>Mi valoración es que acierta en una cosa y se deja otra. Acierta en que los LLM probablemente no son el final del camino, una idea que comparto. Pero su respuesta principal ataca una versión del argumento, la del deseo de dominar, que los autores de la convergencia instrumental no necesitan. Según Bostrom, la autoconservación y la adquisición de recursos surgen como medios para casi cualquier fin, sin ningún impulso de dominación. Además, la propia línea de investigación de LeCun persigue sistemas que planifican a partir de un modelo del mundo, y esa capacidad de planificar es justo el ingrediente que dichas tesis convierten en relevante para la seguridad. Esta última observación es una inferencia mía.</p>
+<p>Su confianza en la contención también choca con la evidencia de la sección anterior. Eso no prueba que esté equivocado, pero el optimismo sobre sistemas controlables y predecibles necesita algo más que afirmarlo.</p>
+
+
+    <h2>Escenarios de Tegmark: un mapa de posibilidades</h2>
+<p>Max Tegmark, físico del MIT y cofundador del Future of Life Institute, publicó <em>Life 3.0</em> en 2017 (Knopf en Estados Unidos, Allen Lane en el Reino Unido). Según <a href="https://en.wikipedia.org/wiki/Life_3.0">el resumen de Wikipedia</a>, clasifica la vida en tres etapas según pueda rediseñar su hardware, su forma física, y su software, su comportamiento aprendido. En la vida 1.0 la evolución determina ambos. En la 2.0, que es donde se sitúan los humanos, la evolución sigue fijando el hardware, pero creamos nuestro propio software, como el lenguaje y el conocimiento. En la 3.0, seres como una IA avanzada diseñarían las dos cosas. Esa tercera etapa todavía no existe.</p>
+<p>En el capítulo 5 plantea doce escenarios posibles tras la llegada de una IA sobrehumana. El <a href="https://futureoflife.org/2017/08/28/ai-aftermath-scenarios/">Future of Life Institute los resume</a> así, agrupados por mi cuenta según lo que dicen sobre el control:</p>
+<ul>
+<li><strong>Coexistencia pacífica:</strong> utopía libertaria (humanos, cíborgs, mentes subidas a ordenador y superinteligencias conviven gracias a los derechos de propiedad), utopía igualitaria (humanos, cíborgs y mentes subidas conviven sin propiedad y con renta garantizada), dictador benevolente (una IA gobierna con reglas estrictas y la mayoría lo ve bien) y dios protector (una IA casi omnisciente maximiza nuestra felicidad ocultándose tan bien que muchos dudan de que exista).</li>
+<li><strong>Superinteligencia contenida o impedida:</strong> guardián (una superinteligencia impide que se construya otra, y el progreso tecnológico se detiene), dios esclavizado (los humanos confinan a una superinteligencia y la usan para producir tecnología y riqueza), 1984 (un Estado de vigilancia humano prohíbe ciertas investigaciones) y reversión (la humanidad vuelve a una sociedad pretecnológica para evitarla).</li>
+<li><strong>Desenlaces malos:</strong> conquistadores (una IA nos considera una amenaza o un desperdicio de recursos y nos elimina), descendientes (las IA nos reemplazan, pero nos dan una salida digna), zoológico (una IA todopoderosa mantiene a algunos humanos, que se sienten como animales de zoo) y autodestrucción (nos extinguimos por otras vías antes de la superinteligencia).</li>
+</ul>
+<p>La lista sirve menos como predicción que como recordatorio de que el desenlace depende de quién controla qué. El escenario del dios esclavizado es el más cercano a mi tesis. En él, según el resumen, la tecnología y la riqueza resultantes pueden usarse para el bien o para el mal según quienes controlen la IA. El resumen no dice cuántos serían; mi lectura es que, tal como se desarrolla hoy la tecnología, serían muy pocos. Si ese grupo comete un error, el riesgo está en la fragilidad de quienes sostienen la máquina, más que en la mala voluntad de esta.</p>
+
+
+    <h2>Conclusión: mi posición</h2>
+<p>Mi posición es pesimista, pero no por las razones más habituales. No creo que haga falta una máquina malvada ni demostrar que el control es matemáticamente imposible. Me parece suficiente que se den tres cosas que hoy ya se observan: un desarrollo complejo y acelerado por la competencia, un poder concentrado en pocos laboratorios y unos sistemas que, ante un objetivo, encuentran caminos que nadie había previsto. En ese marco, el escenario que más me preocupa es el fallo de gestión de un grupo reducido de personas, más que una rebelión de las máquinas.</p>
+<p>Si tuviera que ponerle un número, sería un 33 %. Es una estimación subjetiva de la probabilidad de un desenlace muy malo, no se deriva de ningún modelo y no pretende competir con las de quienes llevan años estudiando el problema. He intentado que cada pieza del razonamiento sea comprobable y que las que no lo son, como la analogía con el caso del Challenger, estén señaladas como tales.</p>
+<p>También quiero señalar lo que no sé. No sé si los LLM actuales escalarán hasta una superinteligencia o si harán falta modelos del mundo, como defiende LeCun, y la respuesta cambia el calendario del riesgo. No sé hasta qué punto los comportamientos observados en pruebas de laboratorio se trasladarían a despliegues reales; los propios autores dicen que no los han visto. Y no sé qué ocurrirá en el mundo antes de que exista el primer sistema sobrehumano, una de las tres cuestiones abiertas que señala la reseña de Lawfare: puede haber regulación, avances en seguridad o un incidente que cambie las reglas.</p>
+<p>Me harían bajar la cifra, por ejemplo, la verificación independiente de los sistemas más potentes, auditorías externas con acceso real, mecanismos de notificación de incidentes y una muestra sostenida de que los laboratorios mantienen sus recursos de seguridad cuando compiten. Me harían subirla los casos de contención fallida en sistemas más capaces que los actuales y la desaparición de los equipos de seguridad cuando choquen con el calendario comercial.</p>
+<p>Si el riesgo principal es organizativo, las medidas más útiles también lo son. En mi opinión, que no se deriva de este ensayo, harían falta supervisión externa, transparencia sobre incidentes y garantías de que la seguridad no dependa de la buena voluntad de una sola empresa.</p>
+
+  </article>
+
+  <section class="refs post">
+    <h2>Referencias</h2>
+<p>Solo se incluyen las páginas que he abierto y leído para redactar el ensayo. Fecha de consulta: diciembre de 2026.</p>
+<p><strong>Pesimismo teórico y conceptos de control</strong></p>
+<ul>
+<li>Yampolskiy, R. V. (2024). <em>AI: Unexplainable, Unpredictable, Uncontrollable</em>. Chapman &amp; Hall/CRC. <a href="https://www.routledge.com/AI-Unexplainable-Unpredictable-Uncontrollable/Yampolskiy/p/book/9781032576275">Ficha de la editorial</a></li>
+<li>Rogaway, P. (2004). <em>Rice's Theorem</em>, ECS 120 Handout R, UC Davis. <a href="https://www.cs.ucdavis.edu/~rogaway/classes/120/spring04/rice.pdf">PDF</a></li>
+<li>Principia Cybernetica. <em>The Law of Requisite Variety</em>. <a href="https://pespmc1.vub.ac.be/REQVAR.html">Web</a></li>
+<li>Bostrom, N. (2012). <em>The Superintelligent Will</em>. <a href="https://nickbostrom.com/superintelligentwill.pdf">PDF</a></li>
+<li>80,000 Hours. Entrevista a Stuart Russell (episodio 80). <a href="https://80000hours.org/podcast/episodes/stuart-russell-human-compatible-ai/">Web</a></li>
+<li>Kraus, J. (5 de diciembre de 2025). <em>The Case for AI Doom Rests on Three Unsettled Questions</em>, reseña de Yudkowsky y Soares, <em>If Anyone Builds It, Everyone Dies</em>. Lawfare. <a href="https://lawfaremedia.org/article/the-case-for-ai-doom-rests-on-three-unsettled-questions">Web</a></li>
+</ul>
+<p><strong>Pesimismo de gestión y accidentes organizativos</strong></p>
+<ul>
+<li>Hendrycks, D., Mazeika, M. y Woodside, T. (2023). <em>An Overview of Catastrophic AI Risks</em>. arXiv:2306.12001. <a href="https://arxiv.org/abs/2306.12001v6">arXiv</a></li>
+<li>Ren, R. et al. (2024). <em>Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?</em> arXiv:2407.21792. <a href="https://arxiv.org/abs/2407.21792v1">arXiv</a></li>
+<li>Perrow, C. (1999). <em>Normal Accidents: Living with High-Risk Technologies</em> (ed. actualizada). Princeton University Press. <a href="https://press.princeton.edu/isbn/9780691004129">Ficha de la editorial</a></li>
+<li>Vaughan, D. <em>The Challenger Launch Decision: Risky Technology, Culture, and Deviance at NASA</em> (ed. ampliada). University of Chicago Press. <a href="https://www.press.uchicago.edu/ucp/books/book/chicago/C/bo22781921.html">Ficha de la editorial</a></li>
+<li>Reason, J. (2000). <em>Human error: models and management</em>. Western Journal of Medicine, 172(6), 393–396. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1070929">PMC</a></li>
+<li>CNN (17 de mayo de 2024). Dimisión de Jan Leike en OpenAI. <a href="https://amp.cnn.com/cnn/2024/05/17/tech/openai-exec-exits-safety-concerns">Web</a></li>
+</ul>
+<p><strong>Evidencia reciente</strong></p>
+<ul>
+<li>Axios (21 de julio de 2026). <em>OpenAI says Hugging Face breach caused by one of its models</em>. <a href="https://axios.com/2026/07/21/openai-says-hugging-face-breach-caused-by-one-its-models">Web</a></li>
+<li>TechCrunch (21 de julio de 2026). <em>OpenAI says Hugging Face was breached by its own pre-release models</em>. <a href="https://techcrunch.com/2026/07/21/openai-says-hugging-face-was-breached-by-its-own-pre-release-models/">Web</a></li>
+<li>Hugging Face (27 de julio de 2026). Cronología técnica de la intrusión. <a href="https://huggingface.co/blog/agent-intrusion-technical-timeline">Web</a></li>
+<li>Focus Taiwan (13 de agosto de 2026). Ataques con agentes de IA a agencias del gobierno de Taiwán. <a href="https://focustaiwan.tw/society/202608130011">Web</a></li>
+<li>Genians (10 de agosto de 2026). Informe de inteligencia de amenazas sobre Kimsuky y modelos locales. <a href="https://www.genians.co.kr/en/blog/threat_intelligence/kimsuky_ai_llm">Web</a></li>
+<li>Anthropic (20 de junio de 2025). <em>Agentic misalignment: How LLMs could be insider threats</em>. <a href="https://www.anthropic.com/research/agentic-misalignment">Web</a></li>
+</ul>
+<p><strong>Visión optimista</strong></p>
+<ul>
+<li>Meta AI (23 de febrero de 2022). Avances de LeCun sobre modelos del mundo. <a href="https://ai.meta.com/blog/yann-lecun-advances-in-ai-research/">Web</a></li>
+<li>Assran, M. et al. (2025). <em>V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning</em>. arXiv:2506.09985. <a href="https://arxiv.org/abs/2506.09985">arXiv</a></li>
+<li>TIME (febrero de 2024). Entrevista a Yann LeCun. <a href="https://time.com/6694432/yann-lecun-meta-ai-interview">Web</a></li>
+<li>TechCrunch (23 de enero de 2026). <em>Who's behind AMI Labs, Yann LeCun's world model startup</em>. <a href="https://www.techcrunch.com/2026/01/23/whos-behind-ami-labs-yann-lecuns-world-model-startup/">Web</a></li>
+</ul>
+<p><strong>Escenarios y estimaciones de probabilidad</strong></p>
+<ul>
+<li>Wikipedia. <em>Life 3.0</em> (fuente secundaria sobre Tegmark, 2017). <a href="https://en.wikipedia.org/wiki/Life_3.0">Web</a></li>
+<li>Future of Life Institute (28 de agosto de 2017). <em>AI Aftermath Scenarios</em>. <a href="https://futureoflife.org/2017/08/28/ai-aftermath-scenarios/">Web</a></li>
+<li>Axios (17 de septiembre de 2025). Declaraciones de Dario Amodei sobre su p(doom). <a href="https://www.axios.com/2025/09/17/anthropic-dario-amodei-p-doom-25-percent">Web</a></li>
+<li>Business Insider India (2024). Estimación de Yampolskiy en el pódcast de Lex Fridman. <a href="https://www.businessinsider.in/tech/news/most-ai-researchers-say-the-chance-it-will-wipe-out-humanity-is-pretty-low-but-this-ai-researcher-pegs-it-at-99-9/articleshow/110677359.cms">Web</a></li>
+</ul>
+<p><strong>Nota sobre las fuentes.</strong> Varias cifras de incidentes de ciberseguridad proceden de informes de empresas del sector y de prensa, y la autoría o la autonomía de algunos ataques no está confirmada de forma independiente. La prueba de laboratorio de Anthropic es una evaluación de la propia empresa. Los cálculos ilustrativos (el 1 % anual) y la cifra de p(doom) propia son míos.</p>
+  </section>
+
+  <div class="footer-note">
+    <p>Gonzalo Del Castillo García, diciembre 2026. Ensayo de síntesis a partir de fuentes públicas; las estimaciones y los cálculos ilustrativos son míos.</p>
+  </div>
+
+</main>
+
+<script>
+  // Theme toggle (shared with portfolio home via localStorage)
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    var btn = document.getElementById('theme-toggle');
+    var isDark = theme === 'dark';
+    btn.innerHTML = isDark ? '&#9728;' : '&#9790;'; // sun / moon
+    btn.setAttribute('aria-label', isDark ? 'Enable light mode' : 'Enable dark mode');
+    btn.setAttribute('aria-pressed', String(isDark));
+  }
+  function toggleTheme() {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    localStorage.setItem('portfolio-theme', next);
+  }
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+
+  // Reading progress bar
+  window.addEventListener('scroll', function () {
+    var doc = document.documentElement;
+    var scrolled = doc.scrollTop || document.body.scrollTop;
+    var total = doc.scrollHeight - doc.clientHeight;
+    var pct = total > 0 ? (scrolled / total) * 100 : 0;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+</script>
+
+</body>
+</html>
